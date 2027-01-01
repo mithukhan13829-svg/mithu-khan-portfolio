@@ -163,7 +163,7 @@
     .hero-text p {
       color: var(--muted);
       font-size: 15.5px;
-      max-width: 530px;
+      max-width: 540px;
       margin-bottom: 24px;
     }
 
@@ -259,9 +259,9 @@
     }
     .about-grid {
       display: grid;
-      grid-template-columns: 1.1fr 1.1fr 0.9fr;
+      grid-template-columns: 1.1fr 1.15fr 0.85fr;
       gap: 35px;
-      align-items: center;
+      align-items: start;
     }
     .section-title { font-size: 34px; font-weight: 700; margin-bottom: 12px; }
     .section-title span { color: var(--orange); }
@@ -280,7 +280,7 @@
       border-left: 1px solid var(--border);
       padding-left: 30px;
     }
-    .skill-item { margin-bottom: 16px; }
+    .skill-item { margin-bottom: 15px; }
     .skill-header {
       display: flex;
       justify-content: space-between;
@@ -304,12 +304,45 @@
       border-radius: 10px;
     }
 
+    /* Extra Skills List Under Bars */
+    .skills-extra {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .skills-extra-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .skill-chip i { color: var(--orange); font-size: 12px; }
+
     .laptop-card {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      align-self: center;
     }
     .laptop-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
     .laptop-badge {
@@ -371,11 +404,11 @@
       .nav-links { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 14px; }
       .hero { grid-template-columns: 1fr; text-align: center; padding-top: 35px; }
       .hero-text p, .mini-bar { margin-left: auto; margin-right: auto; }
-      .hero-btns, .social-row, .meta-tags { justify-content: center; }
+      .hero-btns, .social-row, .meta-tags, .skill-chips { justify-content: center; }
       .about-grid { grid-template-columns: 1fr; }
       .skills-box { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 25px; }
       .laptop-card { grid-column: span 1; }
-      .laptop-card img { height: 185px; }
+      .laptop-card img { max-height: 190px; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
   </style>
@@ -409,12 +442,12 @@
       <div class="hero-text">
         <h3>Hello, I'm</h3>
         <h1>Mithu <span class="orange">Khan</span></h1>
-        <h2>Warehouse &amp; Inventory <span class="blue">Associate</span></h2>
+        <h2>Sub Leader &amp; Inventory <span class="blue">Associate</span></h2>
         <div class="mini-bar"></div>
-        <p>Hardworking inventory professional at Noon Mega Warehouse in Riyadh with hands-on experience in stock taking, IRT operations, mislabel checks, quality control, Without Barcode UNI processing, and team coordination.</p>
+        <p>Hardworking and responsible Warehouse &amp; Inventory Associate at Noon Mega Warehouse in Riyadh, currently handling Sub Leader responsibilities in stock counts, IRT operations, quality control, and team coordination.</p>
         <div class="hero-btns">
           <a href="#experience" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> Experience</a>
-          <a href="Mithu_Khan_CV_No_Europass_Logo.pdf" download class="btn btn-outline"><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>
+          <a href="Mithu_Khan_CV_No_Europass_Logo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> My CV</a>
           <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> Contact Me</a>
         </div>
         <div class="social-row">
@@ -440,8 +473,7 @@
       <div class="about-text">
         <h2 class="section-title">About <span>Me</span></h2>
         <div class="mini-bar"></div>
-        <p>I am Mithu Khan from Brahmanbaria, Bangladesh, holding a Saudi work permit and based in Riyadh, Saudi Arabia.</p>
-        <p>I support physical stock counts, discrepancy verification, accurate inventory records, and daily problem-solving while learning web fundamentals.</p>
+        <p>I am a hardworking and responsible Warehouse &amp; Inventory Associate currently working at noon in Riyadh, Saudi Arabia. I have practical experience in inventory management, stock taking, stock verification, IRT operations, quality control, mislabel checking, and Without Barcode UNI processing. I can support physical stock counts, check stock accuracy, identify discrepancies, and coordinate with team members to maintain accurate inventory records. I have strong problem-solving skills and am eager to contribute to daily warehouse operations.</p>
         <div class="meta-tags">
           <span class="meta-tag">Riyadh, Saudi Arabia</span>
           <span class="meta-tag">Bengali (Native)</span>
@@ -455,31 +487,46 @@
         <h2 class="section-title">My <span>Skills</span></h2>
         <div class="skill-item">
           <div class="skill-header">
-            <span class="skill-name"><i class="fa-solid fa-boxes-stacked"></i> Inventory &amp; Stock Control</span>
+            <span class="skill-name"><i class="fa-solid fa-boxes-stacked"></i> Inventory Management</span>
             <span>95%</span>
           </div>
           <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
         </div>
         <div class="skill-item">
           <div class="skill-header">
-            <span class="skill-name"><i class="fa-solid fa-magnifying-glass-check"></i> IRT, Mislabel &amp; UNI Checks</span>
+            <span class="skill-name"><i class="fa-solid fa-clipboard-check"></i> Stock Verification &amp; Control</span>
             <span>92%</span>
           </div>
           <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
         </div>
         <div class="skill-item">
           <div class="skill-header">
-            <span class="skill-name"><i class="fa-solid fa-users"></i> Team Coordination</span>
+            <span class="skill-name"><i class="fa-solid fa-users"></i> Team Leadership &amp; Coordination</span>
             <span>90%</span>
           </div>
           <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
         </div>
         <div class="skill-item">
           <div class="skill-header">
-            <span class="skill-name"><i class="fa-solid fa-laptop"></i> Microsoft Office</span>
+            <span class="skill-name"><i class="fa-solid fa-car"></i> Driving</span>
             <span>85%</span>
           </div>
           <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+
+        <div class="skills-extra">
+          <div class="skills-extra-title">More Operational Skills</div>
+          <div class="skill-chips">
+            <span class="skill-chip"><i class="fa-solid fa-check"></i> Inventory management</span>
+            <span class="skill-chip"><i class="fa-solid fa-check"></i> Stock verification</span>
+            <span class="skill-chip"><i class="fa-solid fa-check"></i> Stock control</span>
+            <span class="skill-chip"><i class="fa-solid fa-check"></i> Stock taking</span>
+            <span class="skill-chip"><i class="fa-solid fa-check"></i> IRT operations</span>
+            <span class="skill-chip"><i class="fa-solid fa-check"></i> Mislabel checking</span>
+            <span class="skill-chip"><i class="fa-solid fa-check"></i> Without Barcode UNI</span>
+            <span class="skill-chip"><i class="fa-solid fa-check"></i> Microsoft Office</span>
+            <span class="skill-chip"><i class="fa-solid fa-car-side"></i> Driving</span>
+          </div>
         </div>
       </div>
 
@@ -496,13 +543,14 @@
       <h2 class="section-title">Work <span>Experience</span></h2>
       <p class="section-subtitle">Current operational role and responsibilities.</p>
       <div class="exp-card">
-        <h3>Warehouse &amp; Inventory Associate</h3>
+        <h3>Warehouse &amp; Inventory Associate (Sub Leader Responsibilities)</h3>
         <h4>Noon Mega Warehouse | Riyadh, Saudi Arabia</h4>
         <p class="date"><i class="fa-regular fa-calendar"></i> 20/02/2025 – Present</p>
         <ul>
-          <li>Support daily warehouse and inventory operations, stock tracking, and physical stock counts.</li>
-          <li>Perform IRT activities, mislabel checks, quality control, and Without Barcode UNI processing.</li>
-          <li>Verify stock accuracy, identify discrepancies, and coordinate with team members to maintain reliable inventory records.</li>
+          <li>Lead and coordinate daily warehouse and inventory operations as a Sub Leader.</li>
+          <li>Perform IRT activities, stock tracking, mislabel checks, and quality control.</li>
+          <li>Support Without Barcode UNI processing and verify stock accuracy against system records.</li>
+          <li>Identify discrepancies, solve daily operational issues, and report to senior management.</li>
           <li>Awarded the <strong>Noon Problem Solving Award (18/12/2025)</strong> for problem-solving skills and operational contributions.</li>
         </ul>
       </div>
@@ -539,7 +587,7 @@
   <section class="std-section" id="contact">
     <div class="container">
       <h2 class="section-title">Contact <span>Me</span></h2>
-      <p class="section-subtitle">Open to warehouse, inventory, and operations opportunities in Riyadh.</p>
+      <p class="section-subtitle">Open to warehouse, inventory, team lead, and operations opportunities in Riyadh.</p>
       <div class="grid-3">
         <div class="card" style="text-align:center;">
           <i class="fa-solid fa-envelope card-icon"></i>
