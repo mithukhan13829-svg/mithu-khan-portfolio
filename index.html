@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mithu Khan | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+            transition: 0.3s;
+        }
+
+        body.light {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 65px 20px;
+            background: #1e293b;
+            border-radius: 0 0 25px 25px;
+        }
+
+        body.light header,
+        body.light section {
+            background: white;
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid orange;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: orange;
+            font-size: 38px;
+        }
+
+        h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: orange;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        body.light p {
+            color: #475569;
+        }
+
+        section {
+            background: #1e293b;
+            margin: 25px 0;
+            padding: 30px;
+            border-radius: 15px;
+            animation: appear 1s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            background: #334155;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        body.light li {
+            background: #e2e8f0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: orange;
+            color: #111827;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background: #38bdf8;
+            transform: scale(1.05);
+        }
+
+        .contact a {
+            display: inline-block;
+            color: #38bdf8;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        #themeBtn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: orange;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<button id="themeBtn" onclick="changeTheme()">
+    Light Mode
+</button>
+
+<div class="container">
+
+    <header>
+        <img src="myphoto.jpg" alt="Mithu Khan">
+
+        <h1>MITHU KHAN</h1>
+
+        <h2>Warehouse & Inventory Associate</h2>
+
+        <p>
+            From Bangladesh | Riyadh, Saudi Arabia
+        </p>
+
+        <a class="btn"
+           href="https://www.linkedin.com/in/mithu-khan-7574ab447"
+           target="_blank">
+            Contact Me
+        </a>
+    </header>
+
+    <section>
+        <h2>About Me</h2>
+
+        <p>
+            I am a hardworking and responsible person.
+            I have experience in warehouse and inventory management.
+            I always want to learn new skills.
+        </p>
+    </section>
+
+    <section>
+        <h2>My Skills</h2>
+
+        <ul>
+            <li>Inventory Management</li>
+            <li>Stock Counting</li>
+            <li>Stock Control</li>
+            <li>Stock Verification</li>
+            <li>Stock Take</li>
+            <li>Microsoft Excel</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Work Experience</h2>
+
+        <h3>Noon Mega Warehouse</h3>
+
+        <p><strong>Position:</strong> Sub Leader</p>
+        <p><strong>Department:</strong> Inventory</p>
+
+        <p>
+            Managing daily inventory activities,
+            stock counting and stock verification.
+        </p>
+    </section>
+
+    <section class="contact">
+        <h2>Contact Me</h2>
+
+        <p>Feel free to contact me:</p>
+
+        <a href="https://www.linkedin.com/in/mithu-khan-7574ab447"
+           target="_blank">LinkedIn</a>
+
+        <a href="mailto:mithukhan13829@gmail.com">
+            Email Me
+        </a>
+
+        <a href="https://wa.me/966556494521"
+           target="_blank">WhatsApp</a>
+    </section>
+
+    <footer>
+        <p>© 2027 Mithu Khan. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+<script>
+    function changeTheme() {
+        document.body.classList.toggle("light");
+
+        const button = document.getElementById("themeBtn");
+
+        if (document.body.classList.contains("light")) {
+            button.innerText = "Dark Mode";
+        } else {
+            button.innerText = "Light Mode";
+        }
+    }
+
+    console.log("Mithu Khan Portfolio Loaded Successfully!");
+</script>
+
+</body>
+</html>
