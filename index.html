@@ -2,270 +2,845 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mithu Khan | Portfolio</title>
 
-    <title>Mithu Khan | Portfolio</title>
+<style>
+:root {
+  --bg: #080b10;
+  --card: #111720;
+  --text: #f8fafc;
+  --muted: #b8c1cc;
+  --orange: #ff7900;
+  --blue: #08b9ee;
+  --border: #26303b;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-        body {
-            background: #0f172a;
-            color: white;
-            font-family: Arial, sans-serif;
-            line-height: 1.7;
-            transition: 0.3s;
-        }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: 0.3s;
+}
 
-        body.light {
-            background: #f1f5f9;
-            color: #0f172a;
-        }
+body.light {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #526071;
+  --border: #d4dce5;
+}
 
-        .container {
-            width: 90%;
-            max-width: 1000px;
-            margin: auto;
-        }
+.container {
+  width: 90%;
+  max-width: 1250px;
+  margin: auto;
+}
 
-        header {
-            text-align: center;
-            padding: 65px 20px;
-            background: #1e293b;
-            border-radius: 0 0 25px 25px;
-        }
+/* NAVIGATION */
 
-        body.light header,
-        body.light section {
-            background: white;
-        }
+nav {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
 
-        img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 4px solid orange;
-            object-fit: cover;
-            margin-bottom: 20px;
-        }
+.nav-content {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
 
-        h1 {
-            color: orange;
-            font-size: 38px;
-        }
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+}
 
-        h2 {
-            color: #38bdf8;
-            margin-bottom: 15px;
-        }
+.logo span {
+  color: var(--orange);
+}
 
-        h3 {
-            color: orange;
-            margin-bottom: 12px;
-        }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
 
-        p {
-            color: #cbd5e1;
-            margin-bottom: 12px;
-        }
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
 
-        body.light p {
-            color: #475569;
-        }
+.nav-links a:hover {
+  color: var(--orange);
+}
 
-        section {
-            background: #1e293b;
-            margin: 25px 0;
-            padding: 30px;
-            border-radius: 15px;
-            animation: appear 1s ease;
-        }
+.theme-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: 25px;
+  cursor: pointer;
+}
 
-        ul {
-            list-style: none;
-        }
+/* HERO */
 
-        li {
-            background: #334155;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 8px;
-        }
+.hero {
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 35px;
+  padding: 55px 0;
+  overflow: hidden;
+}
 
-        body.light li {
-            background: #e2e8f0;
-        }
+.hero-text h3 {
+  font-size: 30px;
+  font-weight: normal;
+}
 
-        .btn {
-            display: inline-block;
-            background: orange;
-            color: #111827;
-            padding: 12px 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            margin: 10px;
-        }
+.hero-text h1 {
+  font-size: clamp(42px, 6vw, 75px);
+  line-height: 1.1;
+  margin: 8px 0;
+}
 
-        .btn:hover {
-            background: #38bdf8;
-            transform: scale(1.05);
-        }
+.orange {
+  color: var(--orange);
+}
 
-        .contact a {
-            display: inline-block;
-            color: #38bdf8;
-            text-decoration: none;
-            margin: 10px;
-            font-weight: bold;
-        }
+.blue {
+  color: var(--blue);
+}
 
-        #themeBtn {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 8px;
-            background: orange;
-            cursor: pointer;
-            z-index: 10;
-        }
+.hero-text h2 {
+  font-size: clamp(20px, 3vw, 29px);
+  margin: 15px 0;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #94a3b8;
-        }
+.underline {
+  width: 100px;
+  height: 5px;
+  background: var(--orange);
+  border-radius: 10px;
+  margin: 20px 0;
+}
 
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+.hero-text p {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 600px;
+  margin-bottom: 25px;
+}
 
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 30px;
-            }
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: var(--orange);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid var(--orange);
+  margin: 5px 8px 5px 0;
+  transition: 0.3s;
+}
 
-            section {
-                padding: 20px;
-            }
-        }
-    </style>
+.btn:hover {
+  transform: translateY(-4px);
+  background: transparent;
+  color: var(--orange);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.social {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.social a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--orange);
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.social a:hover {
+  background: var(--orange);
+  color: white;
+  transform: translateY(-5px);
+}
+
+/* PROFILE IMAGE */
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.image-circle {
+  width: min(360px, 85%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 7px solid var(--orange);
+  box-shadow: 0 0 35px #ff790055;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.image-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-image::after {
+  content: "Build Better, Grow Bigger";
+  position: absolute;
+  right: -10px;
+  bottom: 5px;
+  color: var(--orange);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: bold;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 65px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.section-title span {
+  color: var(--orange);
+}
+
+.section-subtitle {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-text p {
+  color: var(--muted);
+  margin: 15px 0;
+  font-size: 17px;
+}
+
+.about-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+}
+
+/* SKILLS */
+
+.skill {
+  margin: 20px 0;
+}
+
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.skill-bar {
+  height: 10px;
+  background: #414957;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), #ffb347);
+  border-radius: 20px;
+}
+
+/* EXPERIENCE */
+
+.experience-card {
+  background: var(--card);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.experience-card h3 {
+  color: var(--orange);
+  font-size: 23px;
+}
+
+.experience-card h4 {
+  margin: 5px 0;
+}
+
+.experience-card p,
+.experience-card li {
+  color: var(--muted);
+}
+
+.experience-card ul {
+  padding-left: 22px;
+  margin-top: 12px;
+}
+
+/* PORTFOLIO */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  background: var(--card);
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--orange);
+}
+
+.project-card .project-icon {
+  font-size: 35px;
+}
+
+.project-card h3 {
+  color: var(--orange);
+  margin: 10px 0;
+}
+
+.project-card p {
+  color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.contact-card h3 {
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+
+.contact-card a {
+  color: var(--muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-card a:hover {
+  color: var(--orange);
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+footer span {
+  color: var(--orange);
+}
+
+/* ANIMATION */
+
+.fade {
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 850px) {
+  .nav-content {
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px 18px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .underline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .social {
+    justify-content: center;
+  }
+
+  .hero-image {
+    margin-top: 25px;
+    padding-bottom: 35px;
+  }
+
+  .hero-image::after {
+    right: 0;
+    bottom: 0;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 550px) {
+  .nav-links {
+    font-size: 13px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+
+  .project-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 40px 0;
+  }
+
+  .hero-text h3 {
+    font-size: 23px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-<button id="themeBtn" onclick="changeTheme()">
-    Light Mode
-</button>
+<!-- NAVIGATION -->
 
-<div class="container">
+<nav>
+  <div class="container nav-content">
 
-    <header>
-        <img src="myphoto.jpg" alt="Mithu Khan">
+    <div class="logo">
+      <span>M</span> Mithu <span>Khan</span>
+    </div>
 
-        <h1>MITHU KHAN</h1>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </div>
 
-        <h2>Warehouse & Inventory Associate</h2>
+    <button class="theme-btn" id="themeBtn" onclick="changeTheme()">
+      🌙
+    </button>
 
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<header class="container hero fade" id="home">
+
+  <div class="hero-text">
+
+    <h3>Hello, I'm</h3>
+
+    <h1>
+      Mithu <span class="orange">Khan</span>
+    </h1>
+
+    <h2>
+      Warehouse & Inventory
+      <span class="blue">Professional</span>
+    </h2>
+
+    <div class="underline"></div>
+
+    <p>
+      I'm a hardworking and responsible person with experience
+      in inventory management, stock control and team leadership.
+      I'm also a passionate learner in Web Development.
+    </p>
+
+    <a href="#about" class="btn">👤 About Me →</a>
+
+    <a href="#contact" class="btn btn-outline">✉ Contact Me</a>
+
+    <div class="social">
+      <a href="https://www.linkedin.com/in/mithu-khan-7574ab447"
+         target="_blank">in</a>
+
+      <a href="https://github.com/mithukhan13829-svg"
+         target="_blank">GH</a>
+
+      <a href="https://wa.me/966556494521"
+         target="_blank">WA</a>
+    </div>
+
+  </div>
+
+  <div class="hero-image">
+    <div class="image-circle">
+      <img src="myphoto.jpg" alt="Mithu Khan">
+    </div>
+  </div>
+
+</header>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+  <div class="container about-grid">
+
+    <div class="about-text">
+      <h2 class="section-title">
+        About <span>Me</span>
+      </h2>
+
+      <div class="underline"></div>
+
+      <p>
+        My name is Mithu Khan. I'm from Bangladesh and
+        currently living in Riyadh, Saudi Arabia.
+      </p>
+
+      <p>
+        I work as a Sub Leader in the Inventory Department
+        at Noon Mega Warehouse. I have experience in stock
+        management, quality control and team coordination.
+      </p>
+
+      <p>
+        I enjoy learning new skills and improving my
+        professional knowledge, especially in technology
+        and Web Development.
+      </p>
+
+      <a href="#experience" class="btn">Learn More →</a>
+    </div>
+
+    <div class="about-card" id="skills">
+
+      <h2 class="section-title">
+        My <span>Skills</span>
+      </h2>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>📦 Inventory Management</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:90%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>👥 Team Leadership</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:85%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>💻 Microsoft Office</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:80%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>📊 Stock Control & Verification</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:90%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>🌐 Web Development Learning</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:45%"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE SECTION -->
+
+<section id="experience">
+  <div class="container">
+
+    <h2 class="section-title">
+      Work <span>Experience</span>
+    </h2>
+
+    <p class="section-subtitle">
+      My professional journey and responsibilities.
+    </p>
+
+    <div class="experience-card">
+
+      <h3>Sub Leader – Inventory Department</h3>
+
+      <h4>Noon Mega Warehouse | Riyadh, Saudi Arabia</h4>
+
+      <p>February 2025 – Present</p>
+
+      <ul>
+        <li>Manage daily inventory activities and coordinate team members.</li>
+        <li>Monitor stock counting and stock verification.</li>
+        <li>Check physical stock against system quantities.</li>
+        <li>Coordinate Mislabel, Salvage and Without Barcode activities.</li>
+        <li>Support inventory accuracy and quality control.</li>
+        <li>Report stock discrepancies to senior management.</li>
+      </ul>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO SECTION -->
+
+<section id="portfolio">
+  <div class="container">
+
+    <h2 class="section-title">
+      My <span>Portfolio</span>
+    </h2>
+
+    <p class="section-subtitle">
+      My professional work and learning projects.
+    </p>
+
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="project-icon">📦</div>
+        <h3>Inventory Management</h3>
         <p>
-            From Bangladesh | Riyadh, Saudi Arabia
+          Experience in inventory operations, stock control,
+          stock counting and stock verification.
         </p>
+      </div>
 
-        <a class="btn"
-           href="https://www.linkedin.com/in/mithu-khan-7574ab447"
-           target="_blank">
-            Contact Me
-        </a>
-    </header>
-
-    <section>
-        <h2>About Me</h2>
-
+      <div class="project-card">
+        <div class="project-icon">📊</div>
+        <h3>Stock Tracking</h3>
         <p>
-            I am a hardworking and responsible person.
-            I have experience in warehouse and inventory management.
-            I always want to learn new skills.
+          Monitoring stock movements, checking inventory
+          accuracy and supporting daily operations.
         </p>
-    </section>
+      </div>
 
-    <section>
-        <h2>My Skills</h2>
-
-        <ul>
-            <li>Inventory Management</li>
-            <li>Stock Counting</li>
-            <li>Stock Control</li>
-            <li>Stock Verification</li>
-            <li>Stock Take</li>
-            <li>Microsoft Excel</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>Work Experience</h2>
-
-        <h3>Noon Mega Warehouse</h3>
-
-        <p><strong>Position:</strong> Sub Leader</p>
-        <p><strong>Department:</strong> Inventory</p>
-
+      <div class="project-card">
+        <div class="project-icon">👥</div>
+        <h3>Team Coordination</h3>
         <p>
-            Managing daily inventory activities,
-            stock counting and stock verification.
+          Coordinating team activities and supporting
+          daily warehouse operations.
         </p>
-    </section>
+      </div>
 
-    <section class="contact">
-        <h2>Contact Me</h2>
+      <div class="project-card">
+        <div class="project-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>
+          Learning HTML, CSS and JavaScript while building
+          my personal portfolio website.
+        </p>
+      </div>
 
-        <p>Feel free to contact me:</p>
+    </div>
 
-        <a href="https://www.linkedin.com/in/mithu-khan-7574ab447"
-           target="_blank">LinkedIn</a>
+  </div>
+</section>
 
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+  <div class="container">
+
+    <h2 class="section-title">
+      Contact <span>Me</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Feel free to contact me for professional opportunities.
+    </p>
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <h3>📧 Email</h3>
         <a href="mailto:mithukhan13829@gmail.com">
-            Email Me
+          mithukhan13829@gmail.com
         </a>
+      </div>
 
-        <a href="https://wa.me/966556494521"
-           target="_blank">WhatsApp</a>
-    </section>
+      <div class="contact-card">
+        <h3>💬 WhatsApp</h3>
+        <a href="https://wa.me/966556494521" target="_blank">
+          Contact on WhatsApp
+        </a>
+      </div>
 
-    <footer>
-        <p>© 2027 Mithu Khan. All Rights Reserved.</p>
-    </footer>
+      <div class="contact-card">
+        <h3>💼 LinkedIn</h3>
+        <a href="https://www.linkedin.com/in/mithu-khan-7574ab447"
+           target="_blank">
+          Visit My LinkedIn
+        </a>
+      </div>
 
-</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <p>
+    © 2027 <span>Mithu Khan</span>. All Rights Reserved.
+  </p>
+  <p>Designed with ❤️ by Mithu Khan</p>
+</footer>
+
+<!-- JAVASCRIPT -->
 
 <script>
-    function changeTheme() {
-        document.body.classList.toggle("light");
 
-        const button = document.getElementById("themeBtn");
+function changeTheme() {
 
-        if (document.body.classList.contains("light")) {
-            button.innerText = "Dark Mode";
-        } else {
-            button.innerText = "Light Mode";
-        }
-    }
+  document.body.classList.toggle("light");
 
-    console.log("Mithu Khan Portfolio Loaded Successfully!");
+  const button = document.getElementById("themeBtn");
+
+  if (document.body.classList.contains("light")) {
+    button.innerText = "☀️";
+  } else {
+    button.innerText = "🌙";
+  }
+
+}
+
+console.log("Mithu Khan Portfolio Loaded Successfully!");
+
 </script>
 
 </body>
