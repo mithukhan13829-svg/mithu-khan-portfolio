@@ -61,20 +61,12 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
       font-size: 24px;
       font-weight: 700;
       text-decoration: none;
       color: var(--text);
     }
-    .logo-m {
-      color: var(--orange);
-      font-size: 36px;
-      font-weight: 800;
-      font-style: italic;
-      line-height: 1;
-    }
-    .logo span.name-orange { color: var(--orange); }
+    .logo span.name-orange { color: var(--orange); margin-left: 6px; }
 
     .nav-links { display: flex; align-items: center; gap: 26px; }
     .nav-links a {
@@ -304,7 +296,7 @@
       border-radius: 10px;
     }
 
-    /* Extra Skills List Under Bars */
+    /* Vertical Skills List Under Bars */
     .skills-extra {
       margin-top: 18px;
       padding-top: 14px;
@@ -318,23 +310,24 @@
       letter-spacing: 0.5px;
       margin-bottom: 10px;
     }
-    .skill-chips {
+    .skill-list-vertical {
+      list-style: none;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
     }
-    .skill-chip {
+    .skill-list-vertical li {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 12.5px;
-      padding: 5px 11px;
+      font-size: 13.5px;
+      padding: 8px 14px;
       border-radius: 8px;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
-    .skill-chip i { color: var(--orange); font-size: 12px; }
+    .skill-list-vertical li i { color: var(--orange); font-size: 14px; width: 16px; text-align: center; }
 
     .laptop-card {
       position: relative;
@@ -404,7 +397,7 @@
       .nav-links { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 14px; }
       .hero { grid-template-columns: 1fr; text-align: center; padding-top: 35px; }
       .hero-text p, .mini-bar { margin-left: auto; margin-right: auto; }
-      .hero-btns, .social-row, .meta-tags, .skill-chips { justify-content: center; }
+      .hero-btns, .social-row, .meta-tags { justify-content: center; }
       .about-grid { grid-template-columns: 1fr; }
       .skills-box { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 25px; }
       .laptop-card { grid-column: span 1; }
@@ -419,7 +412,6 @@
   <nav>
     <div class="container nav-content">
       <a href="#home" class="logo">
-        <span class="logo-m">M</span>
         <span>Mithu <span class="name-orange">Khan</span></span>
       </a>
       <div class="nav-links">
@@ -442,9 +434,9 @@
       <div class="hero-text">
         <h3>Hello, I'm</h3>
         <h1>Mithu <span class="orange">Khan</span></h1>
-        <h2>Sub Leader &amp; Inventory <span class="blue">Associate</span></h2>
+        <h2>Warehouse &amp; Inventory <span class="blue">Professional</span></h2>
         <div class="mini-bar"></div>
-        <p>Hardworking and responsible Warehouse &amp; Inventory Associate at Noon Mega Warehouse in Riyadh, currently handling Sub Leader responsibilities in stock counts, IRT operations, quality control, and team coordination.</p>
+        <p>Hardworking and responsible Warehouse &amp; Inventory Associate at Noon Mega Warehouse in Riyadh, with hands-on experience in stock counts, IRT operations, quality control, and team coordination.</p>
         <div class="hero-btns">
           <a href="#experience" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> Experience</a>
           <a href="Mithu_Khan_CV_No_Europass_Logo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> My CV</a>
@@ -516,17 +508,18 @@
 
         <div class="skills-extra">
           <div class="skills-extra-title">More Operational Skills</div>
-          <div class="skill-chips">
-            <span class="skill-chip"><i class="fa-solid fa-check"></i> Inventory management</span>
-            <span class="skill-chip"><i class="fa-solid fa-check"></i> Stock verification</span>
-            <span class="skill-chip"><i class="fa-solid fa-check"></i> Stock control</span>
-            <span class="skill-chip"><i class="fa-solid fa-check"></i> Stock taking</span>
-            <span class="skill-chip"><i class="fa-solid fa-check"></i> IRT operations</span>
-            <span class="skill-chip"><i class="fa-solid fa-check"></i> Mislabel checking</span>
-            <span class="skill-chip"><i class="fa-solid fa-check"></i> Without Barcode UNI</span>
-            <span class="skill-chip"><i class="fa-solid fa-check"></i> Microsoft Office</span>
-            <span class="skill-chip"><i class="fa-solid fa-car-side"></i> Driving</span>
-          </div>
+          <ul class="skill-list-vertical">
+            <li><i class="fa-solid fa-file-word"></i> Microsoft Office</li>
+            <li><i class="fa-solid fa-globe"></i> Web Development</li>
+            <li><i class="fa-solid fa-check"></i> Inventory management</li>
+            <li><i class="fa-solid fa-check"></i> Stock verification</li>
+            <li><i class="fa-solid fa-check"></i> Stock control</li>
+            <li><i class="fa-solid fa-check"></i> Stock taking</li>
+            <li><i class="fa-solid fa-check"></i> IRT operations</li>
+            <li><i class="fa-solid fa-check"></i> Mislabel checking</li>
+            <li><i class="fa-solid fa-check"></i> Without Barcode UNI</li>
+            <li><i class="fa-solid fa-car-side"></i> Driving</li>
+          </ul>
         </div>
       </div>
 
@@ -543,14 +536,13 @@
       <h2 class="section-title">Work <span>Experience</span></h2>
       <p class="section-subtitle">Current operational role and responsibilities.</p>
       <div class="exp-card">
-        <h3>Warehouse &amp; Inventory Associate (Sub Leader Responsibilities)</h3>
+        <h3>Warehouse &amp; Inventory Associate</h3>
         <h4>Noon Mega Warehouse | Riyadh, Saudi Arabia</h4>
         <p class="date"><i class="fa-regular fa-calendar"></i> 20/02/2025 – Present</p>
         <ul>
-          <li>Lead and coordinate daily warehouse and inventory operations as a Sub Leader.</li>
-          <li>Perform IRT activities, stock tracking, mislabel checks, and quality control.</li>
-          <li>Support Without Barcode UNI processing and verify stock accuracy against system records.</li>
-          <li>Identify discrepancies, solve daily operational issues, and report to senior management.</li>
+          <li>Support daily warehouse and inventory operations, stock tracking, and physical stock counts.</li>
+          <li>Perform IRT activities, mislabel checks, quality control, and Without Barcode UNI processing.</li>
+          <li>Verify stock accuracy, identify discrepancies, and coordinate with team members to maintain reliable inventory records.</li>
           <li>Awarded the <strong>Noon Problem Solving Award (18/12/2025)</strong> for problem-solving skills and operational contributions.</li>
         </ul>
       </div>
@@ -587,7 +579,7 @@
   <section class="std-section" id="contact">
     <div class="container">
       <h2 class="section-title">Contact <span>Me</span></h2>
-      <p class="section-subtitle">Open to warehouse, inventory, team lead, and operations opportunities in Riyadh.</p>
+      <p class="section-subtitle">Open to warehouse, inventory, and operations opportunities in Riyadh.</p>
       <div class="grid-3">
         <div class="card" style="text-align:center;">
           <i class="fa-solid fa-envelope card-icon"></i>
