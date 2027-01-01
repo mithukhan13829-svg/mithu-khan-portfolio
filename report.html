@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shift Inventory Summary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 24px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: auto;
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 22px; color: #ff7a00; }
+    .meta { color: #cbd5e1; font-size: 14px; }
+    button {
+      background: #ff7a00;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: #0f172a;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #334155;
+      text-align: left;
+      font-size: 14px;
+    }
+    th { background: #334155; color: #fff; }
+    .ok { color: #4ade80; font-weight: bold; }
+    .pending { color: #facc15; font-weight: bold; }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .wrap { background: #fff; border: none; }
+      button { display: none; }
+      table, th, td { background: #fff; color: #000; border-color: #999; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Shift Inventory Summary</h1>
+        <div class="meta">Noon Mega Warehouse, Riyadh • Prepared by Mithu Khan</div>
+      </div>
+      <button onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Zone / Process</th>
+          <th>Checked Items</th>
+          <th>Discrepancies</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Physical Stock Count</td>
+          <td>420</td>
+          <td>2</td>
+          <td class="ok">Matched</td>
+        </tr>
+        <tr>
+          <td>IRT Operations</td>
+          <td>65</td>
+          <td>4</td>
+          <td class="pending">In Review</td>
+        </tr>
+        <tr>
+          <td>Mislabel Check</td>
+          <td>190</td>
+          <td>1</td>
+          <td class="ok">Completed</td>
+        </tr>
+        <tr>
+          <td>Without Barcode UNI</td>
+          <td>18</td>
+          <td>0</td>
+          <td class="ok">Cleared</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
